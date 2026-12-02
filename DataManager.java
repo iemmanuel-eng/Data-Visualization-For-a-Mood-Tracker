@@ -9,21 +9,24 @@ public class DataManager {
      private Path filePath = Path.of("MoodData.csv");
      final private Scanner scan = new Scanner(System.in);
      public static void main(String[] args) {
-         System.out.println("Do you want to create a new CSV? Press 1, if you want to create a new addition, press 2, if you want to leave, press 3");
-         final Scanner scan = new Scanner(System.in);
-         int option = scan.nextInt();
-         if(option == 1){
-          DataManager data = new DataManager();
-          data.createCSV();
-         }
-         else if(option == 2){
-          DataManager data = new DataManager();
-          DataEntry entry = new DataEntry();
-          data.updateData(entry);
-         }
-         else if(option == 3){
-             return;
-            }
+          boolean continue = true;
+          while(continue){
+              System.out.println("Do you want to create a new CSV? Press 1, if you want to create a new addition, press 2, if you want to leave, press 3");
+              final Scanner scan = new Scanner(System.in);
+              int option = scan.nextInt();
+              if(option == 1){
+               DataManager data = new DataManager();
+               data.createCSV();
+              }
+              else if(option == 2){
+               DataManager data = new DataManager();
+               DataEntry entry = new DataEntry();
+               data.updateData(entry);
+              }
+              else if(option == 3){
+                  continue = false;
+                 }
+          }
      }
      public void createCSV(){
           Path path = Path.of("MoodData.csv");

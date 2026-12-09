@@ -1,10 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
-/**
- * Write a description of class GraphMaker here.
- *
- * @author (your name)
- * @version (a version number or a date)
+/*
+* This is the abstract class that contains all the base information for a graph
+* things like a title, padding, x and y labels, as well as the data you actually use.
  */
 public abstract class GraphMaker extends JPanel {
     protected String title;
@@ -22,6 +20,7 @@ public abstract class GraphMaker extends JPanel {
         setBackground(Color.WHITE);
         setPreferredSize(new Dimension(500, 400));
     }
+    //In case I want to change the data inside the graph.
     public void changeGraph(double[] xData, double[] yData) {
         if(xData.length == yData.length){
             this.xData = xData;
@@ -32,6 +31,7 @@ public abstract class GraphMaker extends JPanel {
             System.out.println("xData and yData have differing lengths");
         }
     }
+    //This is for later sub-classes, just to simplogy calculations
     protected int getChartWidth() {
         return getWidth() - (2* padding);
     }
@@ -39,6 +39,7 @@ public abstract class GraphMaker extends JPanel {
         return getHeight() - (2*padding);
     }
     @Override
+    //By overriding the paintComponent method, we can alter how the graph will actually look, this is from the Swing library
     protected final void paintComponent(Graphics g){
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
@@ -56,11 +57,13 @@ public abstract class GraphMaker extends JPanel {
         g3.dispose();
         
     }
+    //Normalize is used in calculations to make sure things are the right fit.
     public int normalize(double min, double max, double value) {
         return (int) ((value - min)/(max - min) * getChartHeight());
     }
     public int normalizeX(double min, double max, double value) {
         return (int) ((value - min) / (max - min) * getChartWidth());
     }
+//This function is what the sub-classes must implement, creating their own unique type of graph.
     public abstract void drawGraph(Graphics2D g2);
 }
